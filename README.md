@@ -16,6 +16,9 @@ with a few commits on top, kept small so that they rebase onto it:
   up and aligning the arms. See `manual.py` for its format.
 - **More task fields.** `vary` ("Change every round") and `regrip`, with
   their `_<language>` forms, shown between `skip` and `setup`.
+- **No English fallback under translated fields.** Once a task has any of
+  its fields in the UI's language, the ones it has only in English, such as
+  the `description` recorded with the dataset, aren't shown.
 
 The code they add is marked "Fork only".
 

@@ -712,8 +712,20 @@ TASK_SECTIONS = (
 
 def _task_sections(task, language):
     """Return the sections that the task has, in the language."""
+    # Fork only: once a task has any of these in the language, the ones it
+    # has only in English aren't shown. The English `description` is
+    # recorded with the dataset, so it stays when the language has fields.
+    keys = {str(name).lower() for name in task}
+    translated = {
+        field
+        for field, _ in TASK_SECTIONS
+        for parent in _parent_languages(language)
+        if f"{field}_{parent}" in keys
+    }
     sections = []
     for field, kind in TASK_SECTIONS:
+        if translated and field not in translated:
+            continue
         text = _task_text(task, field, language)
         if text:
             sections.append({"field": field, "kind": kind, "text": str(text)})
