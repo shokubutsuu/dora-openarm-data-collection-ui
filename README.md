@@ -2,6 +2,23 @@
 
 A [dora-rs](https://dora-rs.ai/) node that provides UI for data collection with OpenArm.
 
+## This fork
+
+This fork is [enactic/dora-openarm-data-collection-ui](https://github.com/enactic/dora-openarm-data-collection-ui)
+with a few commits on top, kept small so that they rebase onto it:
+
+- **Desktop launcher.** Run with `LAUNCHER_SESSION_ID`, quitting tells the
+  launcher at `--launcher-url` (`LAUNCHER_URL`, `http://127.0.0.1:8080/`)
+  first. In the launcher's iframe, actions don't add pages to the history.
+  In a tab of its own, the stopped screens link back to the launcher.
+- **Operation manual.** `--manual-file` (`MANUAL_FILE`) names a YAML file
+  shown folded in the left panel: what every task shares, such as starting
+  up and aligning the arms. See `manual.py` for its format.
+- **More task fields.** `vary` ("Change every round") and `regrip`, with
+  their `_<language>` forms, shown between `skip` and `setup`.
+
+The code they add is marked "Fork only".
+
 ## Reference videos
 
 Videos of the task done right are shown under the task, muted and looping.
