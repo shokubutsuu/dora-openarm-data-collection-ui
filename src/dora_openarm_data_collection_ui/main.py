@@ -701,6 +701,9 @@ TASK_SECTIONS = (
     ("description", ""),
     ("caution", "warn"),
     ("skip", "warn"),
+    # Fork only: what to change every round, and regripping.
+    ("vary", ""),
+    ("regrip", ""),
     ("setup", "setup"),
     ("done", "done"),
     ("reset", "reset"),

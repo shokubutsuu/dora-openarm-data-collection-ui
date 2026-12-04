@@ -53,6 +53,9 @@ hold: "Hold {key}"
 # Labels of the task's fields.
 task_caution: "Caution"
 task_skip: "Skip when"
+# Fork only: vary / regrip
+task_vary: "Change every round"
+task_regrip: "Regrip"
 task_setup: "Preparation"
 task_done: "Done when"
 task_reset: "Before the next round"

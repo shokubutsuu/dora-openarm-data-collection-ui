@@ -47,6 +47,9 @@ hold: "{key} 長押し"
 # Labels of the task's fields.
 task_caution: "注意"
 task_skip: "スキップ条件"
+# Fork only: vary / regrip
+task_vary: "毎回変える"
+task_regrip: "持ち替え"
 task_setup: "準備"
 task_done: "完了条件"
 task_reset: "次の周の前に"
