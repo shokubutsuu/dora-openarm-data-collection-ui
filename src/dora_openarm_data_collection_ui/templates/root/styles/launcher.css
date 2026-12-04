@@ -1,0 +1,9 @@
+/* Fork only: the link back to the desktop launcher (launcher.js). */
+.launcher-link {
+  margin-top: 12px;
+  padding: 8px 20px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  text-decoration: none;
+}
+.launcher-link:hover { background: var(--accent); color: #111; }

@@ -110,3 +110,7 @@ lifter_down: "▼ Down"
 lifter_hold_to_move: "Moves only while held"
 lifter_locked: "Locked while recording"
 lifter_command_failed: "Cannot send a command to the lifter: {error}"
+
+# Fork only: the desktop launcher (launcher.py)
+back_to_launcher: "Back to the launcher"
+action_unconfirmed: "Could not confirm the action. Check the screen."

@@ -15,6 +15,10 @@
 {% include "root/styles/lifter.css" %}
 
 {% include "root/styles/overlays.css" %}
+{% if launcher %}
+
+{% include "root/styles/launcher.css" %}
+{% endif %}
     </style>
   </head>
   <body>
@@ -44,6 +48,10 @@
 {% include "root/scripts/arm_health.js" %}
 
 {% include "root/scripts/camera_view.js" %}
+{% if launcher %}
+
+{% include "root/scripts/launcher.js" %}
+{% endif %}
     </script>
   </body>
 </html>

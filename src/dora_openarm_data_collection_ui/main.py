@@ -44,6 +44,8 @@ import uvicorn
 import webbrowser
 import yaml
 
+from . import launcher
+
 base_dir = os.path.dirname(__file__)
 templates = Jinja2Templates(directory=f"{base_dir}/templates")
 
@@ -622,6 +624,9 @@ def _command_fail():
 
 def _command_quit():
     """Quit this data collection."""
+    # Fork only: tell the desktop launcher, and quit only once.
+    if not launcher.start_quit():
+        return
     node.send_output("command", pa.array(["quit"]))
     state.running = False
 
@@ -772,6 +777,8 @@ def _root(request: Request):
             "camera_view_status": _camera_view_status(),
             "camera_views": CAMERA_VIEWS,
             "camera_view_default": CAMERA_VIEW_DEFAULT,
+            # Fork only: the desktop launcher or None.
+            "launcher": launcher.info(),
         },
     )
 
@@ -1462,7 +1469,14 @@ def main():
         help=f"The live camera view's rate, 0 to turn it off ({camera_view_fps:g})",
         type=float,
     )
+    # Fork only: see launcher.py.
+    parser.add_argument(
+        "--launcher-url",
+        default=os.getenv("LAUNCHER_URL", launcher.DEFAULT_URL),
+        help=f"The desktop launcher's URL ({launcher.DEFAULT_URL})",
+    )
     args = parser.parse_args()
+    launcher.configure(args.launcher_url)
     camera_view_fps = args.camera_view_fps
     global messages
     messages = load_messages()

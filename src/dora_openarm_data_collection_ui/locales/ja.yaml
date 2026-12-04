@@ -104,3 +104,7 @@ lifter_down: "▼ 下げる"
 lifter_hold_to_move: "押している間だけ動きます"
 lifter_locked: "収録中は動かせません"
 lifter_command_failed: "リフターに指示を送れません: {error}"
+
+# Fork only: the desktop launcher (launcher.py)
+back_to_launcher: "起動画面に戻る"
+action_unconfirmed: "操作を確認できませんでした。画面の状態を確認してください。"
