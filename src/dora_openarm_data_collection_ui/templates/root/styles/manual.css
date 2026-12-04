@@ -1,0 +1,12 @@
+/* Fork only: the operation manual (left/manual.html). */
+.manual > summary { cursor: pointer; font-weight: bold; color: var(--accent); }
+.manual[open] > summary { margin-bottom: 8px; }
+.manual-section { margin-bottom: 12px; line-height: 1.6; }
+.manual-heading { font-weight: bold; color: var(--warn); margin-bottom: 4px; }
+.manual-section ol, .manual-section ul { padding-left: 1.4em; }
+.manual-note {
+  margin-top: 4px;
+  padding: 4px 8px;
+  border-left: 3px solid var(--warn);
+  background: rgba(221, 187, 51, 0.12);
+}

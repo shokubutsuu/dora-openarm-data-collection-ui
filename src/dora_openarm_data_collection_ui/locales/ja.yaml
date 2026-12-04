@@ -108,3 +108,9 @@ lifter_command_failed: "リフターに指示を送れません: {error}"
 # Fork only: the desktop launcher (launcher.py)
 back_to_launcher: "起動画面に戻る"
 action_unconfirmed: "操作を確認できませんでした。画面の状態を確認してください。"
+
+# Fork only: the operation manual (manual.py)
+manual_title: "操作マニュアル"
+manual_not_found: "操作マニュアルが見つかりません: {path}"
+manual_unreadable: "操作マニュアルを読み込めません: {error}"
+manual_no_sections: "操作マニュアルに sections がありません: {path}"

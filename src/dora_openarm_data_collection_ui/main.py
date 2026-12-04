@@ -44,7 +44,7 @@ import uvicorn
 import webbrowser
 import yaml
 
-from . import launcher
+from . import launcher, manual
 
 base_dir = os.path.dirname(__file__)
 templates = Jinja2Templates(directory=f"{base_dir}/templates")
@@ -55,6 +55,9 @@ LOCALES_DIR = pathlib.Path(base_dir) / "locales"
 DEFAULT_LANGUAGE = "en"
 # {language: {key: text}}. Languages are in lower case such as "zh-tw".
 messages = {}
+
+# Fork only: the operation manual (manual.py), or None.
+operation_manual = None
 
 node = None
 
@@ -779,6 +782,8 @@ def _root(request: Request):
             "camera_view_default": CAMERA_VIEW_DEFAULT,
             # Fork only: the desktop launcher or None.
             "launcher": launcher.info(),
+            # Fork only: see manual.py.
+            "manual": operation_manual,
         },
     )
 
@@ -1475,8 +1480,17 @@ def main():
         default=os.getenv("LAUNCHER_URL", launcher.DEFAULT_URL),
         help=f"The desktop launcher's URL ({launcher.DEFAULT_URL})",
     )
+    # Fork only: see manual.py.
+    parser.add_argument(
+        "--manual-file",
+        default=os.getenv("MANUAL_FILE"),
+        help="The operation manual (YAML) shown on the task screen",
+        type=pathlib.Path,
+    )
     args = parser.parse_args()
     launcher.configure(args.launcher_url)
+    global operation_manual
+    operation_manual = manual.load(args.manual_file, _record_error)
     camera_view_fps = args.camera_view_fps
     global messages
     messages = load_messages()

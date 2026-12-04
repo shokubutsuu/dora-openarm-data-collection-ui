@@ -114,3 +114,9 @@ lifter_command_failed: "Cannot send a command to the lifter: {error}"
 # Fork only: the desktop launcher (launcher.py)
 back_to_launcher: "Back to the launcher"
 action_unconfirmed: "Could not confirm the action. Check the screen."
+
+# Fork only: the operation manual (manual.py)
+manual_title: "Operation manual"
+manual_not_found: "Operation manual not found: {path}"
+manual_unreadable: "Cannot read the operation manual: {error}"
+manual_no_sections: "The operation manual has no sections: {path}"

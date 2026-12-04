@@ -1,0 +1,30 @@
+{# Fork only: the operation manual (manual.py), folded until opened. -#}
+{% if manual -%}
+<section class="sec">
+  <details class="manual">
+    <summary>{{ manual.title or t("manual_title") }}</summary>
+    {% for section in manual.sections -%}
+    <div class="manual-section">
+      <div class="manual-heading">{{ section.title }}</div>
+      {% if section.steps -%}
+      <ol>
+        {% for step in section.steps -%}
+        <li>{{ step }}</li>
+        {% endfor -%}
+      </ol>
+      {% endif -%}
+      {% if section.bullets -%}
+      <ul>
+        {% for bullet in section.bullets -%}
+        <li>{{ bullet }}</li>
+        {% endfor -%}
+      </ul>
+      {% endif -%}
+      {% if section.note -%}
+      <div class="manual-note">{{ section.note }}</div>
+      {% endif -%}
+    </div>
+    {% endfor -%}
+  </details>
+</section>
+{% endif -%}
